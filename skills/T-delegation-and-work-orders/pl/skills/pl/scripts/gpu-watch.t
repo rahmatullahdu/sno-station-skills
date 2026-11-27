@@ -12,6 +12,10 @@ cat "$GPU_WATCH_SAMPLE"
 SMI
 chmod +x "$root/smi"
 cd "$root/repo"
+help=$(bash "$script_dir/gpu-watch.sh" --help)
+for flag in --journey --tick-secs --grace-mins --stall-mins --max-hours --gpus; do
+  grep -Fq -e "$flag" <<<"$help" || { printf 'help is missing %s\n' "$flag" >&2; exit 1; }
+done
 tick() {
   local rc=0
   bash "$script_dir/gpu-watch.sh" --journey "$1" --tick-secs 60 --grace-mins 2 --stall-mins 1 --max-hours "$2" > "$root/out" || rc=$?
