@@ -2,6 +2,11 @@
 # gpu-watch.sh — one GPU-liveness sample per heartbeat tick.
 # sno heartbeat --interval 4m --label gpu-<journey> -- bash "${PL_SKILL_DIR}/scripts/gpu-watch.sh" --journey <id> --tick-secs 240
 # Needs nvidia-smi and jq.
+# Options: --journey <id> (default -), --tick-secs <n> (default 240),
+#   --grace-mins <n> (default 45; exit 4 if the GPU is never active within this),
+#   --stall-mins <n> (default 20; exit 3 if active, then silent this long),
+#   --max-hours <n> (default 8; exit 0 once this window has elapsed),
+#   --gpus <all|i,j,...> (default all; comma-separated nvidia-smi GPU indices).
 # The heartbeat interval must equal --tick-secs; delete the printed state file when the phase closes.
 # Exit: 0 healthy/window elapsed; 3 active then stalled; 4 never active; 2 usage/probe error.
 # Samples and verdicts append to ai-doc/ACTIVE/PL/gpu-watch.jsonl.
